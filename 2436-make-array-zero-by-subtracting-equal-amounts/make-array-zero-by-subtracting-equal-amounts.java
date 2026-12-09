@@ -1,23 +1,11 @@
 class Solution {
     public int minimumOperations(int[] nums) {
-        int count = 0;
-        while(true){
-            int min=Integer.MAX_VALUE;
-            for(int num:nums){
-                if(num>0) {
-                    min=Math.min(min,num);
-                }
+        HashSet<Integer> ans=new HashSet<>();
+        for(int i:nums){
+            if(i>0){
+                ans.add(i);
             }
-            if(min==Integer.MAX_VALUE){
-                break;
-            }
-            for(int i=0;i<nums.length;i++){
-                if(nums[i]>0){
-                    nums[i]-=min;
-                }
-            }
-            count++;
         }
-        return count;
+        return ans.size();
     }
 }
