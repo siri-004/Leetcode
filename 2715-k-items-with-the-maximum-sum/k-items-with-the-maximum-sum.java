@@ -1,25 +1,9 @@
 class Solution {
     public int kItemsWithMaximumSum(int numOnes, int numZeros, int numNegOnes, int k) {
-        int sum=0;
-        for(int i=0;i<k;i++){
-            while(k>0){
-                if(numOnes>0){
-                    sum+=1;
-                    numOnes--;
-                    k--;
-                }
-                else if(numZeros>0){
-                    sum+=0;
-                    numZeros--;
-                    k--;
-                }
-                else{
-                    sum+=-1;
-                    numNegOnes--;
-                    k--;
-                }
-            }
-        }
-        return sum;
+        if(numOnes>=k) return k;
+        int left=k-numOnes;
+        if(numZeros>=left) return numOnes;
+        left-=numZeros;
+        return numOnes-left;
     }
 }
