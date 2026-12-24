@@ -1,26 +1,16 @@
 import java.util.*;
 class Solution {
     public int minimumSum(int num) {
-        int[] ans=new int[2];
-        int k=0;
-        ArrayList<Integer> list=new ArrayList<>();
+        int[] arr=new int[4];
+        int i=0;
         while(num>0){
-            list.add(num%10);
+            arr[i]=(num%10);
             num=num/10;
+            i++;
         }
-        Collections.sort(list);
-        for(int i=0;i<list.size();i++){
-            int min=Integer.MAX_VALUE;
-            int max=Integer.MIN_VALUE;
-            for(int j=0;j<list.size();j++){
-                min=Math.min(list.get(j),min);
-                max=Math.max(list.get(j),max);
-            }
-            ans[k]=min*10+max;
-            k++;
-            list.remove(Integer.valueOf(max));
-            list.remove(Integer.valueOf(min));
-        }
-        return ans[0]+ans[1];
+        Arrays.sort(arr);
+        int num1=arr[0]*10+arr[3];
+        int num2=arr[1]*10+arr[2];
+        return num1+num2;
     }
 }
